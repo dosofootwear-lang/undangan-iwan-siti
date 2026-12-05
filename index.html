@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan Iwan & Siti Mawar Zanah</title>
+<style>
+:root{--green:#173f35;--deep:#0d2b25;--gold:#c8a85b;--cream:#fffaf0;--ink:#26352f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.cover{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;color:#fff8e8;background:radial-gradient(circle at 50% 40%,#2d6655 0,#173f35 48%,#0d2b25 100%);position:relative;overflow:hidden}
+.cover:before,.cover:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #c8a85b88;transform:rotate(45deg);border-radius:35%;pointer-events:none}
+.cover:before{top:-150px;left:-150px}.cover:after{bottom:-150px;right:-150px}
+.cover-inner{max-width:680px;border:1px solid #c8a85b99;padding:44px 24px;position:relative;background:#0d2b2540}
+.bismillah{font-size:24px;color:#e8d49c;margin:0 0 20px}.eyebrow{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#e5d3a0}
+h1{font-size:clamp(42px,9vw,76px);font-weight:normal;line-height:1.05;margin:18px 0;color:#f7e9c5}
+.amp{color:var(--gold);font-style:italic}.cover-date{letter-spacing:2px;margin:20px 0 28px}
+button,.btn{border:1px solid var(--gold);background:var(--gold);color:#183b31;padding:13px 24px;font-weight:bold;letter-spacing:.5px;cursor:pointer;text-decoration:none;display:inline-block;border-radius:2px}
+button:hover,.btn:hover{filter:brightness(1.08)}
+main{max-width:850px;margin:auto;padding:28px 18px 70px}
+.section{background:#fffdf7;border:1px solid #e7dcc0;margin:22px 0;padding:34px 24px;text-align:center;position:relative;box-shadow:0 8px 24px #173f350c}
+.section:before{content:"۞";display:block;color:var(--gold);font-size:25px;margin-bottom:10px}
+h2{font-size:28px;font-weight:normal;color:var(--green);margin:5px 0 18px}
+p{line-height:1.75;margin:10px 0}.arabic{font-size:26px;color:var(--green)}
+.names{font-size:clamp(30px,6vw,43px);color:var(--green);margin:15px 0}
+.parents{font-size:15px;line-height:1.8}
+.divider{color:var(--gold);letter-spacing:8px;margin:18px}
+.event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;text-align:center}
+.event{padding:22px 15px;background:#f7f2e5;border:1px solid #e6d9b8}
+.event h3{font-weight:normal;color:var(--green);font-size:22px;margin:5px}
+.date{font-size:20px;color:var(--green);font-weight:bold}
+.small{font:13px Arial,sans-serif;color:#66736b}
+.account{background:#f7f2e5;padding:18px;margin:12px auto;max-width:420px;border:1px solid #e6d9b8}
+.account strong{font: bold 18px Arial,sans-serif;letter-spacing:1px;color:var(--green)}
+.qr{width:190px;height:190px;max-width:100%;border:8px solid white;box-shadow:0 2px 12px #0002;margin:12px auto;display:block}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cfc5ab;background:#fffdf8;font:15px Arial,sans-serif;margin:6px 0 14px}
+label{display:block;text-align:left;font:14px Arial,sans-serif;color:#41554b}
+form{max-width:460px;margin:auto;text-align:left}
+footer{text-align:center;background:var(--deep);color:#f4e8c9;padding:28px 16px;letter-spacing:1px}
+footer strong{color:var(--gold)}
+.note{font:12px Arial,sans-serif;color:#777;max-width:600px;margin:14px auto 0}
+@media(max-width:520px){.section{padding:28px 17px}.cover-inner{padding:36px 17px}}
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="eyebrow">Undangan Pernikahan</p>
+    <h1>Iwan <span class="amp">&</span><br>Siti Mawar Zanah</h1>
+    <p class="cover-date">31 MARET 2027 &nbsp; • &nbsp; 04 APRIL 2027</p>
+    <p>Dengan memohon rahmat dan ridha Allah SWT,<br>kami mengundang Bapak/Ibu/Saudara/i untuk hadir.</p>
+    <button id="openInvite">Buka Undangan</button>
+    <p class="note" style="color:#e8ddc4">Musik akan mulai diputar setelah tombol undangan dibuka.</p>
+  </div>
+</section>
+
+<audio id="bgMusic" loop preload="none">
+  <!-- Simpan file musik bernama musik.mp3 di folder yang sama dengan file HTML ini. -->
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<main id="invitation" hidden>
+  <section class="section">
+    <p class="arabic">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+    <h2>Assalamu’alaikum Warahmatullahi Wabarakatuh</h2>
+    <p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:</p>
+    <div class="names">Iwan</div>
+    <p class="parents">Putra ke-2 dari<br><strong>Bapak Mulyadi & Ibu Sapnah</strong></p>
+    <div class="divider">۞ ✦ ۞</div>
+    <div class="names">Siti Mawar Zanah</div>
+    <p class="parents">Putri ke-1 dari<br><strong>Bapak Mulyadi (Alm.) & Ibu Rohmah Rosita</strong></p>
+    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+  </section>
+
+  <section class="section">
+    <h2>Waktu & Acara</h2>
+    <div class="event-grid">
+      <div class="event">
+        <p class="small">AKAD NIKAH</p><h3>Rabu</h3>
+        <p class="date">31 Maret 2027</p>
+        <p>Pukul 08.00 WIB</p>
+      </div>
+      <div class="event">
+        <p class="small">RESEPSI / PESTA</p><h3>Minggu</h3>
+        <p class="date">4 April 2027</p>
+        <p>Waktu: <strong>[08.00 - SELESAI WIB]</strong></p>
+      </div>
+    </div>
+    <p><strong>Tempat:</strong> [PAKUHAJI KABUPATEN TANGERANG]</p>
+    <a class="btn" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=LOKASI+PESTA" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
+    <p class="note">Ganti nama/alamat tempat dan tautan Google Maps pada bagian pengaturan di dalam kode agar QR lokasi mengarah ke tempat yang benar.</p>
+    <img class="qr" id="locationQr" alt="QR code lokasi pesta">
+    <p class="small">Pindai QR code untuk membuka lokasi pesta.</p>
+  </section>
+
+  <section class="section">
+    <h2>Konfirmasi Kehadiran</h2>
+    <p>Mohon konfirmasi kehadiran agar keluarga dapat mempersiapkan acara dengan baik.</p>
+    <form id="rsvpForm">
+      <label for="guestName">Nama</label><input id="guestName" required placeholder="Nama Anda">
+      <label for="attendance">Konfirmasi kehadiran</label>
+      <select id="attendance" required><option value="">Pilih jawaban</option><option>InsyaAllah hadir</option><option>Mohon maaf, belum bisa hadir</option></select>
+      <label for="guestCount">Jumlah tamu</label>
+      <select id="guestCount"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option><option>5 orang</option></select>
+      <label for="message">Ucapan & doa (opsional)</label><textarea id="message" rows="3" placeholder="Tuliskan ucapan dan doa..."></textarea>
+      <button type="submit">Kirim RSVP via WhatsApp</button>
+    </form>
+    <p class="note">Nomor WhatsApp penerima RSVP perlu diisi pada pengaturan kode.</p>
+  </section>
+
+  <section class="section">
+    <h2>Tanda Kasih</h2>
+    <p>Doa restu Bapak/Ibu/Saudara/i merupakan hadiah terindah bagi kami. Namun apabila ingin memberikan tanda kasih, dapat melalui:</p>
+    <div class="account"><p><strong>BANK MANDIRI</strong></p><strong>1760007536459</strong><p>a.n. Iwan</p><button type="button" onclick="copyText('1760007536459')">Salin Nomor Rekening</button></div>
+    <div class="account"><p><strong>DANA</strong></p><strong>085188784418</strong><p>a.n. Iwan</p><button type="button" onclick="copyText('085188784418')">Salin Nomor DANA</button></div>
+  </section>
+
+  <section class="section">
+    <h2>Merupakan Kebahagiaan bagi Kami</h2>
+    <p>Atas kehadiran, doa, dan restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih.</p>
+    <p class="arabic">وَبَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+    <p>Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+    <div class="names" style="font-size:30px">Iwan & Siti Mawar Zanah</div>
+  </section>
+</main>
+<footer>Made with love • <strong>Created by Rodini</strong></footer>
+
+<script>
+// ===== PENGATURAN: ubah bagian ini sebelum undangan dibagikan =====
+const RSVP_WHATSAPP = "6285188784418"; // Ganti dengan nomor WhatsApp penerima RSVP, format 62...
+const MAPS_URL = "https://maps.app.goo.gl/tbmKPEgbbB6dPvgi6"; // Ganti dengan tautan Google Maps lokasi pesta
+// ================================================================
+
+const openButton = document.getElementById('openInvite');
+const audio = document.getElementById('bgMusic');
+openButton.addEventListener('click', async () => {
+  document.getElementById('cover').hidden = true;
+  document.getElementById('invitation').hidden = false;
+  window.scrollTo(0, 0);
+  try { await audio.play(); } catch (e) {
+    alert('Musik belum dapat diputar. Pastikan file musik.mp3 tersedia di folder yang sama.');
+  }
+});
+document.getElementById('mapsLink').href = MAPS_URL;
+document.getElementById('locationQr').src =
+  'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(MAPS_URL);
+
+function copyText(value) {
+  navigator.clipboard.writeText(value).then(() => alert('Berhasil disalin: ' + value))
+    .catch(() => alert('Silakan salin secara manual: ' + value));
+}
+document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (RSVP_WHATSAPP.includes('x')) {
+    alert('Silakan isi nomor WhatsApp penerima RSVP pada bagian PENGATURAN kode terlebih dahulu.');
+    return;
+  }
+  const name = document.getElementById('guestName').value.trim();
+  const attendance = document.getElementById('attendance').value;
+  const count = document.getElementById('guestCount').value;
+  const message = document.getElementById('message').value.trim();
+  const text = `Assalamu'alaikum, saya ${name}. Konfirmasi: ${attendance}. Jumlah: ${count}.${message ? ' Ucapan: ' + message : ''}`;
+  window.open(`https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank');
+});
+</script>
+</body>
+</html>
