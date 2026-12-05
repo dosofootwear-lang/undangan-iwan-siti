@@ -52,7 +52,7 @@ footer strong{color:var(--gold)}
   </div>
 </section>
 
-<audio id="bgMusic" loop preload="auto" playsinline>
+<audio id="bgMusic" loop preload="none">
   <!-- Simpan file musik bernama musik.mp3 di folder yang sama dengan file HTML ini. -->
   <source src="musik.mp3" type="audio/mpeg">
 </audio>
@@ -81,10 +81,10 @@ footer strong{color:var(--gold)}
       <div class="event">
         <p class="small">RESEPSI / PESTA</p><h3>Minggu</h3>
         <p class="date">4 April 2027</p>
-        <p>Waktu: <strong>[08.00 - Selesai Wib]</strong></p>
+        <p>Waktu: <strong>[08.00 - Selesai wib]</strong></p>
       </div>
     </div>
-    <p><strong>Tempat:</strong> [Kp.Pakuhaji Kelapa 5, Kabupaten Tangerang]</p>
+    <p><strong>Tempat:</strong> [Kp.Pakuhaji Kelapa 5 kabupaten tangerang]</p>
     <a class="btn" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=LOKASI+PESTA" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
     <img class="qr" id="locationQr" alt="QR code lokasi pesta">
     <p class="small">Pindai QR code untuk membuka lokasi pesta.</p>
@@ -124,17 +124,12 @@ footer strong{color:var(--gold)}
 <script>
 // ===== PENGATURAN: ubah bagian ini sebelum undangan dibagikan =====
 const RSVP_WHATSAPP = "6285188784418"; // Ganti dengan nomor WhatsApp penerima RSVP, format 62...
-const MAPS_URL = "https://maps.app.goo.gl/tbmKPEgbbB6dPvgi6; // Ganti dengan tautan Google Maps lokasi pesta
+const MAPS_URL = "https://maps.app.goo.gl/tbmKPEgbbB6dPvgi6"; // Ganti dengan tautan Google Maps lokasi pesta
 // ================================================================
 
 const openButton = document.getElementById('openInvite');
 const audio = document.getElementById('bgMusic');
-openButton.addEventListener('click', () => {
-  // Minta browser mulai memutar audio tepat pada klik pengguna,
-  // sebelum animasi scroll dan perubahan tampilan dijalankan.
-  audio.currentTime = 0;
-  const musicStart = audio.play();
-
+openButton.addEventListener('click', async () => {
   const cover = document.getElementById('cover');
   const invitation = document.getElementById('invitation');
   cover.hidden = true;
@@ -145,12 +140,8 @@ openButton.addEventListener('click', () => {
     invitation.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // Jika browser menolak pemutaran otomatis, undangan tetap dapat dibuka.
-  if (musicStart && typeof musicStart.catch === 'function') {
-    musicStart.catch(() => {
-      console.warn('Musik belum dapat diputar. Periksa file musik.mp3 atau izin audio browser.');
-    });
-  }
+  // Audio diputar setelah interaksi langsung dari tombol Buka Undangan.
+  try { await audio.play(); } catch (e) { /* Browser dapat membatasi audio; tidak mengganggu pembukaan undangan. */ }
 });
 document.getElementById('mapsLink').href = MAPS_URL;
 document.getElementById('locationQr').src =
